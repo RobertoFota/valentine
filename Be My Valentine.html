@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+h1 {
+    color: #d63384;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    max-width: 95%;
+}
+
+img {
+    width: 260px;
+    max-width: 80%;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    transition: 0.3s ease;
+}
+
+button {
+    padding: 14px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    position: fixed;
+}
+
+.yesStyle {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.noStyle {
+    background-color: #6c757d;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<h1 id="question">Will you be my Valentine? 💘</h1>
+<img id="bearImage" src="images.jpg" alt="Dudu Bear" />
+
+<script>
+const question = document.getElementById("question");
+const image = document.getElementById("bearImage");
+
+let step = 0;
+
+// Create button function
+function createButtons(yesText, noText) {
+
+    // Remove old buttons
+    const oldButtons = document.querySelectorAll("button");
+    oldButtons.forEach(btn => btn.remove());
+
+    // YES button
+    const yesBtn = document.createElement("button");
+    yesBtn.innerText = yesText;
+    yesBtn.className = "yesStyle";
+    yesBtn.style.left = "30%";
+    yesBtn.style.bottom = "80px";
+
+    // NO button
+    const noBtn = document.createElement("button");
+    noBtn.innerText = noText;
+    noBtn.className = "noStyle";
+    noBtn.style.right = "30%";
+    noBtn.style.bottom = "80px";
+
+    document.body.appendChild(yesBtn);
+    document.body.appendChild(noBtn);
+
+    // Make NO impossible to click
+    function moveButton(button) {
+        const maxX = window.innerWidth - button.offsetWidth;
+        const maxY = window.innerHeight - button.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        button.style.left = randomX + "px";
+        button.style.top = randomY + "px";
+    }
+
+    function makeUnclickable(button) {
+        button.addEventListener("mouseover", () => moveButton(button));
+        button.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            moveButton(button);
+        });
+        button.addEventListener("click", (e) => {
+            e.preventDefault();
+            moveButton(button);
+        });
+    }
+
+    makeUnclickable(noBtn);
+
+    yesBtn.addEventListener("click", nextStep);
+}
+
+function nextStep() {
+    step++;
+
+    if (step === 1) {
+        question.innerHTML = "Are you really sure? 🥺";
+        createButtons("Yes... I'm sure ❤️", "Hmm maybe not 🤔");
+    }
+
+    else if (step === 2) {
+        question.innerHTML = "I'll give you 5 more seconds to think... ⏳";
+        createButtons("Still YES ❤️", "Wait wait 😭");
+    }
+
+    else if (step === 3) {
+        question.innerHTML = "Last chance. If you accept now, there's no going back. 😈";
+        createButtons("I ACCEPT FOREVER ❤️", "I changed my mind 💔");
+    }
+
+    else {
+        question.innerHTML = "YAYYYYY!!! YOU'RE STUCK WITH ME NOW!!! 🥹❤️";
+        image.src = "happy.jpg";
+
+        // Remove all buttons
+        const buttons = document.querySelectorAll("button");
+        buttons.forEach(btn => btn.remove());
+    }
+}
+
+// Start
+createButtons("YES ❤️", "NO 💔");
+</script>
+
+</body>
+</html>
